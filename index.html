@@ -2,7 +2,16 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Instalable en iPhone / iPad ("Agregar a inicio") y como app en otros navegadores -->
+<meta name="theme-color" content="#c9d0d8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e141b" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Mis Finanzas">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>Mis Finanzas</title>
 <meta name="description" content="Tus cuentas, tarjetas, compras a meses e inversiones en un solo lugar, con lo que tienes y lo que debes a la vista.">
 
@@ -25,18 +34,19 @@
     <div class="barra-acciones">
       <input type="month" id="month" aria-label="Mes que se muestra">
       <!-- Acción principal, visible en todas las pestañas cuando ya hay cuentas -->
-      <button type="button" class="btn fab" id="fab" hidden>+ Registrar</button>
+      <button type="button" class="btn fab" id="fab" aria-label="Registrar movimiento" hidden><span class="fab-mas" aria-hidden="true">+</span><span class="fab-texto"> Registrar</span></button>
     </div>
   </div>
 
   <!-- Pestañas: data-v debe coincidir con una clave de VISTAS en js/ui/render.js -->
   <nav id="nav" class="container" aria-label="Secciones">
-    <button type="button" data-v="resumen">Resumen</button>
-    <button type="button" data-v="movimientos">Movimientos</button>
-    <button type="button" data-v="cuentas">Cuentas y tarjetas</button>
-    <button type="button" data-v="inversiones">Inversiones</button>
-    <button type="button" data-v="categorias">Categorías</button>
-    <button type="button" data-v="ajustes">Respaldo</button>
+    <!-- En iPhone esta fila se vuelve la barra de pestañas de abajo (ícono + nombre corto) -->
+    <button type="button" data-v="resumen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg><span class="largo">Resumen</span></button>
+    <button type="button" data-v="movimientos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20V4M7 20l-3-3M7 20l3-3M17 4v16M17 4l-3 3M17 4l3 3"/></svg><span class="largo">Movimientos</span></button>
+    <button type="button" data-v="cuentas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6 15h4"/></svg><span class="largo">Cuentas y tarjetas</span><span class="corto">Cuentas</span></button>
+    <button type="button" data-v="inversiones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg><span class="largo">Inversiones</span></button>
+    <button type="button" data-v="categorias"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg><span class="largo">Categorías</span></button>
+    <button type="button" data-v="ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M4 19h16"/></svg><span class="largo">Respaldo</span></button>
   </nav>
 </header>
 

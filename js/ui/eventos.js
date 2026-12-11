@@ -107,7 +107,7 @@ export function iniciarEventos() {
 
   // Pestañas
   $('#nav').onclick = (e) => {
-    const vista = e.target.dataset.v;
+    const vista = e.target.closest('[data-v]')?.dataset.v; // el clic puede caer en el ícono o el texto
     if (!vista) return;
     if (vista === 'movimientos') state.filtro.cat = ''; // al entrar desde la pestaña, sin filtro de categoría
     irA(vista);
