@@ -1,0 +1,11 @@
+# Herramientas de trabajo (no son parte de la app)
+# - capturas y registros del rediseño con Hallmark
+.hallmark/
+# - skills instaladas con `npx skills` y configuración local de Claude Code
+.agents/
+.claude/
+skills-lock.json
+
+# Sistema
+.DS_Store
+Thumbs.db
