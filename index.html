@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mis Finanzas</title>
+<meta name="description" content="Tus cuentas, tarjetas, compras a meses e inversiones en un solo lugar, con lo que tienes y lo que debes a la vista.">
+
+<!-- Tipografía: Hanken Grotesk para la interfaz, IBM Plex Mono para las cifras -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- Estilos: app.css importa tokens → base → componentes → estructura -->
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<!--
+  Esqueleto fijo de la app. El contenido de <main> y del <dialog> lo
+  generan los módulos de js/ui según la pestaña activa.
+-->
+<header class="barra">
+  <div class="container barra-fila">
+    <h1 class="marca">Mis Finanzas</h1>
+    <div class="barra-acciones">
+      <input type="month" id="month" aria-label="Mes que se muestra">
+      <!-- Acción principal, visible en todas las pestañas cuando ya hay cuentas -->
+      <button type="button" class="btn fab" id="fab" hidden>+ Registrar</button>
+    </div>
+  </div>
+
+  <!-- Pestañas: data-v debe coincidir con una clave de VISTAS en js/ui/render.js -->
+  <nav id="nav" class="container" aria-label="Secciones">
+    <button type="button" data-v="resumen">Resumen</button>
+    <button type="button" data-v="movimientos">Movimientos</button>
+    <button type="button" data-v="cuentas">Cuentas y tarjetas</button>
+    <button type="button" data-v="inversiones">Inversiones</button>
+    <button type="button" data-v="categorias">Categorías</button>
+    <button type="button" data-v="ajustes">Respaldo</button>
+  </nav>
+</header>
+
+<!-- Avisos: modo local, errores de guardado, conexión (js/ui/aviso.js) -->
+<div class="container"><div class="note" id="note" hidden></div></div>
+
+<main id="main" class="container"><div class="empty">Cargando tus datos…</div></main>
+
+<!-- Único diálogo modal, reutilizado por todos los formularios (js/ui/forms) -->
+<dialog id="dlg"></dialog>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
