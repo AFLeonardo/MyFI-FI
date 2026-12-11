@@ -1,0 +1,11 @@
+/* Hallmark · shape: app screen · genre: editorial · theme: Almanac (picked by hand for the ledger register; accent replaced by the user's finance palette: green in, red debt, amber due) · redesign: full
+ * nav: top bar, wordmark + month + Registrar, underline tabs (kept destinations) · signature: the notebook sum (+ − =) with decimal-aligned mono figures on the ink band · states: loading, empty, full, save error (#note)
+ * axes: mid/grotesk-sans/chromatic-green · posture: restrained · contrast: pass · type: Hanken Grotesk for the UI (one family on an app screen), IBM Plex Mono for figures only · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R3 V4 · weakest: R, every panel shares one sheet recipe; the ink band and the two-column priority order (pay first, then where it went) carry the rhythm */
+
+/* Punto de entrada de los estilos. El orden importa:
+   tokens (valores) → base (reset) → componentes → estructura de página. */
+@import url("./tokens.css");
+@import url("./base.css");
+@import url("./components.css");
+@import url("./layout.css");

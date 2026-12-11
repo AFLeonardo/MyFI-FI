@@ -1,0 +1,96 @@
+/* =========================================================================
+   tokens.css
+   Todos los colores, tipografías, espacios y tiempos de la app.
+   Base: tema Almanac de Hallmark (pizarra fría, tinta azul oscuro, cifras
+   en monoespaciada). El acento magenta del tema se cambió por una paleta
+   financiera: verde para el dinero que entra y la acción principal, rojo
+   para deudas y saldos negativos, ámbar para pagos que están por vencer.
+   Para cambiar la paleta basta con editar este archivo.
+   ========================================================================= */
+
+:root {
+  color-scheme: light;
+
+  /* Escala compartida */
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px;
+  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.2rem; --text-xl: 1.44rem; --text-2xl: 1.728rem; --text-3xl: 2.074rem; --text-4xl: 2.488rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 460ms;
+  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);      /* entrada del panel que crece */
+  --ease-exit: cubic-bezier(0.3, 0, 0.8, 0.15);       /* salida hacia su origen */
+  --container: 1200px; --gutter: 40px; --gap-columns: 24px;
+  --z-sticky-nav: 300; --z-fab: 350; --z-modal: 400;
+
+  /* Superficies: pizarra (fondo), hoja (donde se leen los datos) y banda de tinta */
+  --color-paper: oklch(86% 0.012 245); --color-paper-2: oklch(83% 0.012 245); --color-paper-3: oklch(79% 0.012 245);
+  --color-sheet: oklch(96% 0.006 245);
+  --color-hover: oklch(92.5% 0.009 245);
+  --color-track: oklch(89% 0.010 245);         /* fondo de barras */
+  --color-band: oklch(20% 0.030 250);          /* banda de totales */
+  --color-band-2: oklch(27% 0.030 250);
+  --color-band-ink: oklch(96% 0.006 245);
+  --color-band-muted: oklch(78% 0.018 245);
+  --color-band-bad: oklch(76% 0.130 25);
+
+  /* Tinta y reglas */
+  --color-ink: oklch(18% 0.030 250); --color-ink-2: oklch(27% 0.025 250); --color-muted: oklch(42% 0.020 250);
+  --color-rule: oklch(82% 0.012 245); --color-rule-2: oklch(30% 0.020 245);
+
+  /* Paleta financiera */
+  --color-accent: oklch(44% 0.100 158);        /* acción principal y selección */
+  --color-accent-2: oklch(37% 0.090 158);      /* hover / presionado */
+  --color-accent-ink: oklch(97.5% 0.010 158);
+  --color-focus: oklch(46% 0.120 158);
+  --color-in: oklch(48% 0.110 155);            /* ingresos y ganancias */
+  --color-out: oklch(55% 0.130 35);            /* gastos */
+  --color-bad: oklch(47% 0.160 27);            /* deuda, pérdidas, negativos */
+  --color-warn: oklch(45% 0.100 70);           /* pago próximo (texto) */
+  --color-warn-soft: oklch(92% 0.060 85);      /* pago próximo (fondo) */
+  --color-good: var(--color-in);
+  --color-backdrop: oklch(18% 0.030 250 / 0.55);
+  --shadow-float: 0 18px 40px -12px oklch(18% 0.030 250 / 0.35);
+
+  /* Tipografía */
+  --font-display: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-display);
+  --font-outlier: "IBM Plex Mono", ui-monospace, monospace;   /* solo cifras */
+  --radius: 2px; --rule-hair: 1px; --rule-bar: 2px;
+  --tracking-display: -0.02em; --display-weight: 600;
+
+  /* Nombres cortos que usan los componentes JS en estilos en línea */
+  --in: var(--color-in); --out: var(--color-out); --bad: var(--color-bad); --warn: var(--color-warn);
+  --accent: var(--color-accent); --line: var(--color-rule);
+}
+
+/* ---------- Tema oscuro ----------
+   Se aplica si el sistema lo pide (salvo que se fuerce data-theme="light")
+   o si se fuerza con data-theme="dark" en <html>. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-paper: oklch(17% 0.022 250); --color-paper-2: oklch(20% 0.022 250); --color-paper-3: oklch(24% 0.022 250);
+    --color-sheet: oklch(22% 0.022 250); --color-hover: oklch(26% 0.022 250); --color-track: oklch(30% 0.020 250);
+    --color-band: oklch(28% 0.040 250); --color-band-2: oklch(34% 0.040 250);
+    --color-ink: oklch(95% 0.008 245); --color-ink-2: oklch(87% 0.012 245); --color-muted: oklch(72% 0.016 245);
+    --color-rule: oklch(32% 0.020 250); --color-rule-2: oklch(82% 0.012 245);
+    --color-accent: oklch(76% 0.130 158); --color-accent-2: oklch(82% 0.120 158); --color-accent-ink: oklch(18% 0.040 158); --color-focus: oklch(78% 0.130 158);
+    --color-in: oklch(76% 0.130 155); --color-out: oklch(74% 0.120 40); --color-bad: oklch(74% 0.140 25);
+    --color-warn: oklch(84% 0.120 82); --color-warn-soft: oklch(32% 0.060 75);
+    --color-backdrop: oklch(8% 0.020 250 / 0.7); --shadow-float: 0 18px 40px -12px oklch(5% 0.02 250 / 0.7);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: oklch(17% 0.022 250); --color-paper-2: oklch(20% 0.022 250); --color-paper-3: oklch(24% 0.022 250);
+  --color-sheet: oklch(22% 0.022 250); --color-hover: oklch(26% 0.022 250); --color-track: oklch(30% 0.020 250);
+  --color-band: oklch(28% 0.040 250); --color-band-2: oklch(34% 0.040 250);
+  --color-ink: oklch(95% 0.008 245); --color-ink-2: oklch(87% 0.012 245); --color-muted: oklch(72% 0.016 245);
+  --color-rule: oklch(32% 0.020 250); --color-rule-2: oklch(82% 0.012 245);
+  --color-accent: oklch(76% 0.130 158); --color-accent-2: oklch(82% 0.120 158); --color-accent-ink: oklch(18% 0.040 158); --color-focus: oklch(78% 0.130 158);
+  --color-in: oklch(76% 0.130 155); --color-out: oklch(74% 0.120 40); --color-bad: oklch(74% 0.140 25);
+  --color-warn: oklch(84% 0.120 82); --color-warn-soft: oklch(32% 0.060 75);
+  --color-backdrop: oklch(8% 0.020 250 / 0.7); --shadow-float: 0 18px 40px -12px oklch(5% 0.02 250 / 0.7);
+}
+
+@media (max-width: 60rem) { :root { --gutter: 24px; } }
+@media (max-width: 40rem) { :root { --gutter: 16px; --gap-columns: 16px; } }
