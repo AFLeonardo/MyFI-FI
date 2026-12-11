@@ -61,36 +61,83 @@ main > .card + .card { margin-top: var(--gap-columns); }
 .filters { display: flex; gap: var(--space-xs); flex-wrap: wrap; margin-bottom: var(--space-md); }
 .filters > * { flex: 1 1 160px; width: auto; }
 
-/* ---------- Responsivo ---------- */
-@media (min-width: 60rem) {
+/* ---------- Iconos y nombres cortos de las pestañas (solo en iPhone) ---------- */
+#nav svg, #nav .corto { display: none; }
+#nav svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Márgenes seguros (isla dinámica, esquinas y barra de inicio) ---------- */
+.barra { padding-top: env(safe-area-inset-top); }
+.container { padding-left: max(var(--gutter), env(safe-area-inset-left)); padding-right: max(var(--gutter), env(safe-area-inset-right)); }
+
+/* ---------- Responsivo ----------
+   Escritorio y iPad horizontal (1180): dos columnas, barra fija arriba.
+   iPad vertical (820): dos columnas iguales; las filas se acomodan por el ancho de su hoja.
+   iPhone (430): una columna, pestañas abajo y "+" flotante. */
+@media (min-width: 40rem) and (min-height: 600px) {
   .barra { position: sticky; top: 0; z-index: var(--z-sticky-nav); }
 }
 @media (max-width: 60rem) {
-  .tablero { grid-template-columns: minmax(0, 1fr); }
+  .tablero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
 @media (max-width: 48rem) {
+  .tablero { grid-template-columns: minmax(0, 1fr); }
   .banda { grid-template-columns: minmax(0, 1fr); padding: var(--space-lg); }
   .banda > .tally + .tally { padding: var(--space-lg) 0 0; border-left: 0; border-top: var(--rule-hair) solid var(--color-band-2); }
 }
 @media (max-width: 40rem) {
-  body { padding-bottom: 96px; } /* espacio para "+ Registrar" fijo abajo */
-  .banda { margin-inline: calc(-1 * var(--gutter)); }
+  :root { --alto-pestanas: 56px; }
+  /* espacio para la barra de pestañas y el botón "+" */
+  body { padding-bottom: calc(var(--alto-pestanas) + env(safe-area-inset-bottom) + 88px); }
+  .barra-fila { padding-block: var(--space-sm); }
+  .marca { font-size: var(--text-lg); }
+  .banda { margin-inline: calc(-1 * max(var(--gutter), env(safe-area-inset-left))); }
   .card { padding: var(--space-md); }
   .fr { grid-template-columns: minmax(0, 1fr); }
-  #nav { gap: var(--space-md); }
-  .marca { font-size: var(--text-lg); }
-  .mov { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-sm); }
-  .mov-texto { grid-row: 1; grid-column: 1; }
-  .mov-fecha { grid-row: 2; grid-column: 1; margin-top: var(--space-3xs); }
-  .mov > .amt { grid-row: 1 / span 2; grid-column: 2; }
-  .fab { /* barra de acción a todo lo ancho: siempre ocupa la misma franja y no tapa una columna de montos */
+
+  /* Pestañas abajo, al alcance del pulgar */
+  #nav {
     position: fixed;
-    left: var(--gutter);
-    right: var(--gutter);
-    bottom: calc(var(--space-sm) + env(safe-area-inset-bottom));
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: var(--z-sticky-nav);
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0;
+    padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    background: var(--color-sheet);
+    border-top: var(--rule-hair) solid var(--color-rule-2);
+    overflow: visible;
+  }
+  #nav button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3xs);
+    min-height: var(--alto-pestanas);
+    padding: var(--space-2xs) 0;
+    border-bottom: 0;
+    border-top: var(--rule-bar) solid transparent;
+    font-size: 0.6875rem;
+    line-height: 1.1;
+  }
+  #nav button.on { color: var(--color-accent); border-bottom-color: transparent; border-top-color: var(--color-accent); }
+  #nav svg, #nav .corto { display: block; }
+  #nav button:has(.corto) .largo { display: none; }
+
+  /* Registrar: botón redondo sobre la barra de pestañas */
+  .fab {
+    position: fixed;
+    right: max(var(--space-md), env(safe-area-inset-right));
+    bottom: calc(var(--alto-pestanas) + env(safe-area-inset-bottom) + var(--space-md));
     z-index: var(--z-fab);
-    min-height: 48px;
-    padding-inline: var(--space-lg);
+    width: 56px;
+    min-height: 56px;
+    padding: 0;
+    border-radius: 50%;
     box-shadow: var(--shadow-float);
   }
+  .fab-mas { font: 400 1.75rem/1 var(--font-display); }
+  .fab-texto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
